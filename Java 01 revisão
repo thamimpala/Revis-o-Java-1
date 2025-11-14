@@ -1,0 +1,61 @@
+let tarefas = [];
+let opcao = "";
+
+while (opcao !== "5") {
+    opcao = prompt(
+        "1 - Adicionar tarefa\n" +
+        "2 - Listar tarefas\n" +
+        "3 - Remover tarefa\n" +
+        "4 - Concluir tarefa\n" +
+        "5 - Sair\n\n" +
+        "Escolha uma opção:"
+    );
+
+    if (opcao === "1") {
+        
+        let tarefa = prompt("Digite a tarefa:");
+        tarefas.push(tarefa);
+        alert("Tarefa adicionada!");
+    }
+
+    if (opcao === "2") {
+        
+        let lista = "";
+        for (let i = 0; i < tarefas.length; i++) {
+            lista += i + " - " + tarefas[i] + "\n";
+        }
+        alert(lista);
+    }
+
+    if (opcao === "3") {
+       
+        let indice = prompt("Digite o índice da tarefa para remover:");
+        tarefas.splice(indice, 1);
+        alert("Tarefa removida!");
+    }
+
+    if (opcao === "4") {
+       
+        let indice = prompt("Digite o índice da tarefa para concluir:");
+        tarefas[indice] = "✅ " + tarefas[indice];
+        alert("Tarefa concluída!");
+    }
+
+    if (opcao === "5") {
+        alert("Saindo...");
+    }
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <script src="./script.js"> </script>
+
+</body>
+</html>
